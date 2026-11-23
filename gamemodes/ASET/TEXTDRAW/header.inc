@@ -1,0 +1,3 @@
+#include "ASET/TEXTDRAW/VARIABLE.pwn"
+#include "ASET/TEXTDRAW/PLAYER.pwn"
+#include "ASET/TEXTDRAW/SERVER.pwn"

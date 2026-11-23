@@ -1,4 +1,4 @@
-#include "FUNGSI/BUSSINES/BUSSINES.pwn"
-#include "FUNGSI/BUSSINES/DATABASE.pwn"
+#include "FUNGSI/BUSSINES/BUSSINES/header"
+#include "FUNGSI/BUSSINES/DATABASE/header"
 #include "FUNGSI/BUSSINES/EDIT.pwn"
 #include "FUNGSI/BUSSINES/BUY.pwn"

@@ -1,0 +1,8 @@
+#include "COMMAND/ADMIN/HELP.pwn"
+#include "COMMAND/ADMIN/TP.pwn"
+#include "COMMAND/ADMIN/ADUTY.pwn"
+#include "COMMAND/ADMIN/SET.pwn"
+#include "COMMAND/ADMIN/UANG.pwn"
+#include "COMMAND/ADMIN/KENDARAAN.pwn"
+#include "COMMAND/ADMIN/ATM.pwn"
+#include "COMMAND/ADMIN/REVIVE.pwn"

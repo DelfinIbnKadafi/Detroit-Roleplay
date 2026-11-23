@@ -3,6 +3,6 @@
 #include "COMMAND/ROLEPLAY.pwn"
 #include "COMMAND/PLAYER.pwn"
 #include "COMMAND/KENDARAAN.pwn"
-#include "COMMAND/ADMIN.pwn"
+#include "COMMAND/ADMIN/header"
 #include "COMMAND/BUSSINES.pwn"
 #include "COMMAND/PHONE.pwn"
