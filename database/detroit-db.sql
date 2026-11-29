@@ -35,6 +35,7 @@ CREATE TABLE `Pemain` (
   `haus` int NOT NULL DEFAULT '100',
   `tanggallahir` varchar(64) NOT NULL DEFAULT 'None',
   `death` tinyint(1) NOT NULL DEFAULT '0',
+  `gps` tinyint(1) NOT NULL DEFAULT '0',
   PRIMARY KEY (`id`),
   UNIQUE KEY `uq_pemain_discordid` (`discordid`),
   UNIQUE KEY `uq_pemain_nama` (`nama`)

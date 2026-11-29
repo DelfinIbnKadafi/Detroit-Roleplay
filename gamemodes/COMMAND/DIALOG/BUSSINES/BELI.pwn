@@ -21,15 +21,7 @@ Dialog:BUY_MARKET(playerid, response, listitem, const inputtext[]) {
     if(GetPlayerMoney(playerid) < price) return SendMessageError(playerid, "Uangmu tidak cukup!");
     if(Business[businessid][bsisa] < 1) return SendMessageError(playerid, "Business ini sudah kehabisan stock!");
 
-    // stock berkurang dan tersimpan ke database lebih dulu, jika gagal pembelian dibatalkan dan uang tidak berkurang
-    new data[BusinessData];
-    data = Business[businessid];
-    data[bsisa]--;
-    data[bpendapatan] += price;
-    if(!SaveDataBusiness(businessid, data)) return SendMessageError(playerid, "Pembelian gagal diproses. Uangmu tidak berkurang, silakan coba lagi.");
-
-    GivePlayerMoney(playerid, -price);
-    Pemain[playerid][pUang] = GetPlayerMoney(playerid);
+    if(!CompleteBusinessPurchase(playerid, businessid, price)) return SendMessageError(playerid, "Pembelian gagal diproses. Uangmu tidak berkurang, silakan coba lagi.");
 
     if(listitem == 0) {
         Pemain[playerid][pPhone] = 1;
@@ -82,15 +74,7 @@ Dialog:BUY_FASTFOOD(playerid, response, listitem, const inputtext[]) {
 
     if(GetPlayerMoney(playerid) < price) return SendMessageError(playerid, "Uangmu tidak cukup");
 
-    // stock berkurang dan tersimpan ke database lebih dulu, jika gagal pembelian dibatalkan dan uang tidak berkurang
-    new data[BusinessData];
-    data = Business[businessid];
-    data[bsisa]--;
-    data[bpendapatan] += price;
-    if(!SaveDataBusiness(businessid, data)) return SendMessageError(playerid, "Pembelian gagal diproses. Uangmu tidak berkurang, silakan coba lagi.");
-
-    GivePlayerMoney(playerid, -price);
-    Pemain[playerid][pUang] = GetPlayerMoney(playerid);
+    if(!CompleteBusinessPurchase(playerid, businessid, price)) return SendMessageError(playerid, "Pembelian gagal diproses. Uangmu tidak berkurang, silakan coba lagi.");
 
     if(hunger > 0) {
         Pemain[playerid][pLapar] += hunger;

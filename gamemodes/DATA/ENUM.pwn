@@ -38,7 +38,8 @@ enum DATA_PEMAIN
   pDateBirth[65],
   pJob,
   pHaus,
-  pLapar
+  pLapar,
+  pGps
 };
 
 enum POSISI_PLAYER 

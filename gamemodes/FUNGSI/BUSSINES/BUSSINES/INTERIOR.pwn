@@ -5,6 +5,11 @@ stock bool:ValidBusinessIndex(index) {
     return index >= 0 && index < MAX_Business && Business[index][bactive] && Business[index][bid] > 0;
 }
 
+// Memastikan business aktif dan masih dimiliki oleh pemain.
+stock bool:IsBusinessOwnedByPlayer(playerid, index) {
+    return ValidBusinessIndex(index) && Business[index][bownerid] == Pemain[playerid][pId];
+}
+
 
 // posisi business
 stock GetBusinessInteriorPosition(interiorid, &Float:jojox, &Float:jojoy, &Float:jojoz) {

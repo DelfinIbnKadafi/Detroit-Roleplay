@@ -31,6 +31,19 @@ stock IsPlayerInBuyPoint(playerid, busindex) {
     return IsPlayerInRangeOfPoint(playerid, 1.0, buyx, buyy, buyz);
 }
 
+// Simpan stok dan pendapatan sebelum mengurangi uang pemain.
+stock bool:CompleteBusinessPurchase(playerid, businessid, price) {
+    new data[BusinessData];
+    data = Business[businessid];
+    data[bsisa]--;
+    data[bpendapatan] += price;
+    if(!SaveDataBusiness(businessid, data)) return false;
+
+    GivePlayerMoney(playerid, -price);
+    Pemain[playerid][pUang] = GetPlayerMoney(playerid);
+    return true;
+}
+
 // fungsi yang menunjukan dialog membeli item di business
 stock ShowBuyDialog(playerid) {
     if(!IsPlayerAccountReady(playerid) || PlayerDeath[playerid]) return 0;

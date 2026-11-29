@@ -6,7 +6,7 @@ Dialog:DIALOG_MYBUSS(playerid, response, listitem, const inputtext[]) {
     SlotPlayerPickBus[playerid] = listitem;
 
     new businessid = IdBusinessPlayer[playerid][listitem];
-    if(!ValidBusinessIndex(businessid) || Business[businessid][bownerid] != Pemain[playerid][pId]) return SendMessageError(playerid, "Business tersebut sudah tidak kamu miliki.");
+    if(!IsBusinessOwnedByPlayer(playerid, businessid)) return SendMessageError(playerid, "Business tersebut sudah tidak kamu miliki.");
     Dialog_Show(playerid, AKSI_BUSINESS, DIALOG_STYLE_LIST, Business[businessid][bnames], "Informasi\nTrack\nGanti Nama\nTarik Uang", "Pilih", "Batal");
 
     return 1;
@@ -75,7 +75,7 @@ Dialog:AMBIL_UANG_BUS(playerid, response, listitem, const inputtext[]){
     new slot = SlotPlayerPickBus[playerid];
     if(slot < 0 || slot >= PlayerBusinessCount[playerid] || slot >= MAX_Business_PLAYER) return SendMessageError(playerid, "Business yang dipilih tidak valid.");
     new businessid = IdBusinessPlayer[playerid][slot];
-    if(!ValidBusinessIndex(businessid) || Business[businessid][bownerid] != Pemain[playerid][pId]) return SendMessageError(playerid, "Business tersebut sudah tidak kamu miliki.");
+    if(!IsBusinessOwnedByPlayer(playerid, businessid)) return SendMessageError(playerid, "Business tersebut sudah tidak kamu miliki.");
 
     if(!ValidUnsignedInteger(inputtext)) return SendMessageError(playerid, "Input harus berupa angka positif!");
 

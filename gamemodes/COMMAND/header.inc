@@ -6,3 +6,4 @@
 #include "COMMAND/ADMIN/header"
 #include "COMMAND/BUSSINES.pwn"
 #include "COMMAND/PHONE.pwn"
+#include "COMMAND/GPS.pwn"
