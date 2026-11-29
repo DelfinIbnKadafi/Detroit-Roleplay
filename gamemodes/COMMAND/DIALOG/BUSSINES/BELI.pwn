@@ -15,6 +15,10 @@ Dialog:BUY_MARKET(playerid, response, listitem, const inputtext[]) {
             price = 20000;
             format(itemname, sizeof itemname, "Kuota Internet 5gb");
         }
+        case 2: {
+            price = 90000;
+            format(itemname, sizeof itemname, "GPS");
+        }
     }
 
     if(businessid == -1 || Business[businessid][binterior] != 17 || !IsPlayerInBuyPoint(playerid, businessid)) return SendMessageError(playerid, "Kamu harus berada di titik beli business Market!");
@@ -32,6 +36,9 @@ Dialog:BUY_MARKET(playerid, response, listitem, const inputtext[]) {
     }
     else if(listitem == 1) {
         Pemain[playerid][pKuota] += 5.0;
+    }
+    else if(listitem == 2) {
+        Pemain[playerid][pGps] = 1;
     }
 
     new msg[144], moneysss[32];
