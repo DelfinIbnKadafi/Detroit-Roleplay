@@ -2,4 +2,6 @@
 #include "DATA/VARIABLE.pwn"
 #include "DATA/ENUM.pwn"
 #include "DATA/COLOR.pwn"
+#include "FUNGSI/KENDARAAN/DATA.pwn"
+#include "JOB/DATA.pwn"
 #include "FUNGSI/BUSSINES/DATA.pwn"

@@ -2,6 +2,6 @@
 #include "JOB/PIZZA.pwn"
 
 stock ResetJobVeh() {
-    ResetKendaraanPizza();
+    ResetKendaraanJob();
     return 1;
 }

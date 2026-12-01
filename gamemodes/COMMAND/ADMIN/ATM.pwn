@@ -4,7 +4,7 @@ CMD:createatm(playerid, params[]) {
     return 1;
   }
   if(!AtmReady) return SendMessageError(playerid, "Data ATM belum selesai dimuat.");
-  if(!IsBusinessExterior(playerid)) return SendMessageError(playerid, "ATM hanya bisa dibuat di luar bangunan pada virtual world 0.");
+  if(!IsPlayerExterior(playerid)) return SendMessageError(playerid, "ATM hanya bisa dibuat di luar bangunan pada virtual world 0.");
 
   new Float:x, Float:y, Float:z, Float:a;
   GetPlayerPos(playerid, x, y, z);

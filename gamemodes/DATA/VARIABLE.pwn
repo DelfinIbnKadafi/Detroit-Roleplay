@@ -16,9 +16,6 @@ new bool:Mute[MAX_PLAYERS];
 new ChatWindowStart[MAX_PLAYERS];
 new TimerUnMute[MAX_PLAYERS];
 
-// kendaraan
-// Data kendaraan (PVeh, PVehInfo, VehServer) ada di DATA/ENUM.pwn
-new TimerDeadVehicle;
 new TimerLoadAtm;
 
 // timer 
@@ -41,9 +38,3 @@ new bool:AdminDuty[MAX_PLAYERS];
 new bool:TdPintuShown[MAX_PLAYERS];
 new bool:TdPintuExitShown[MAX_PLAYERS];
 new bool:dekatPintu[MAX_PLAYERS] = false;
-
-// busines player
-new bool:playerinBusiness[MAX_PLAYERS] = false;
-new PlayerBusinessCount[MAX_PLAYERS] = 0;
-new IdBusinessPlayer[MAX_PLAYERS][MAX_Business_PLAYER];
-new SlotPlayerPickBus[MAX_PLAYERS] = 0;

@@ -54,7 +54,7 @@ public OnGameModeInit()
     // untuk meminimalisir gagal load object, berikan jeda waktu sekitar 5 detik saat server dijalankan baru load atm
     TimerLoadAtm = SetTimerEx("StartToLoadAtm", 5000, false, "");
 
-    mysql_tquery(g_SQL, "SELECT b.*, COALESCE(p.nama, CASE WHEN b.ownerid = 0 THEN 'None' ELSE 'Unknown' END) AS ownername FROM bussines b LEFT JOIN Pemain p ON p.id = b.ownerid ORDER BY b.id", "LoadBusiness");
+    StartLoadBusiness();
 
     DisableInteriorEnterExits();
     ManualVehicleEngineAndLights();
@@ -69,7 +69,7 @@ public OnGameModeExit()
 {
   KillTimer(TimerDeadVehicle);
   KillTimer(TimerLoadAtm);
-  DestroyAllBusiness();
+  UnloadBusiness();
   DestroyAllAtm();
   foreach(new playerid : Player) {
     if(!StatusLogin[playerid]) continue;
@@ -77,11 +77,6 @@ public OnGameModeExit()
     SaveDataKendaraan(playerid);
   }
   if(g_SQL != MYSQL_INVALID_HANDLE) mysql_close(g_SQL);
-
-  // simpan semua data business
-  for(new i = 0; i < MAX_Business; i++) {
-    if(Business[i][bactive] == true) SaveDataBusiness(i, Business[i]);
-  }
 
   return 1;
 }
@@ -98,12 +93,8 @@ public OnPlayerConnect(playerid)
     PlayerSession[playerid]++;
     if(PlayerSession[playerid] <= 0) PlayerSession[playerid] = 1;
     ResetAtmEdit(playerid);
-    ResetBusinessEdit(playerid);
+    ResetBusinessPlayer(playerid);
     idatmplayeruse[playerid] = -1;
-    PlayerDeleteBusiness[playerid] = 0;
-    for(new i = 0; i < MAX_Business_PLAYER; i++) IdBusinessPlayer[playerid][i] = -1;
-    SlotPlayerPickBus[playerid] = -1;
-    PlayerBusinessCount[playerid] = 0;
     ResetDataPemain(playerid);
     for(new i = 0; i < 3; i++) {
       TextDrawShowForPlayer(playerid, LOGO_SERVER[i]);
@@ -111,10 +102,7 @@ public OnPlayerConnect(playerid)
     
     StatusLogin[playerid] = false;
 
-    GantiSendiriNamaBuss[playerid] = false;
-
     PlayerDeath[playerid] = false;
-    playerinBusiness[playerid] = false;
 
     norek_atm_masukkan[playerid] = -1;
 
@@ -148,13 +136,12 @@ public OnPlayerDisconnect(playerid, reason)
   StatusLogin[playerid] = false;
   PlayerSession[playerid]++;
   TdPintuShown[playerid] = false;
-  ResetBusinessEdit(playerid);
+  ResetBusinessPlayer(playerid);
   ResetAtmEdit(playerid);
   ResetJob(playerid);
   BatalkanStatusDown(playerid);
   idatmplayeruse[playerid] = -1;
   norek_atm_masukkan[playerid] = -1;
-  PlayerDeleteBusiness[playerid] = 0;
 
   if(PlayerCall[playerid][inCall]) ClosePlayerCall(playerid);
 

@@ -1,15 +1,23 @@
-// Kosongkan data VehServer sebuah kendaraan. Generasi tidak ikut direset
-// karena nilainya harus terus bertambah agar callback timer lama bisa dikenali.
+// Kosongkan catatan VehServer sebuah kendaraan. Generasi tidak ikut direset
+// karena nilainya harus terus naik supaya timer lama bisa dikenali.
 stock ResetDataVehServer(vehicleid) {
-  if(vehicleid <= 0 || vehicleid >= MAX_VEHICLES_SERVER) return 0;
+  if(!IsVehicleIdInRange(vehicleid)) return 0;
   VehServer[vehicleid][vsPemilik] = VEH_KOSONG;
-  VehServer[vehicleid][vsSlot]    = VEH_KOSONG;
-  VehServer[vehicleid][vsMesin]   = false;
-  VehServer[vehicleid][vsAdmin]   = VEH_KOSONG;
+  VehServer[vehicleid][vsSlot] = VEH_KOSONG;
+  VehServer[vehicleid][vsMesin] = false;
+  VehServer[vehicleid][vsAdmin] = VEH_KOSONG;
+  VehServer[vehicleid][vsJob] = VEH_KOSONG;
   return 1;
 }
 
-// Kosongkan seluruh data kendaraan milik satu pemain (dipanggil dari ResetDataPemain).
+// dipanggil setiap ada kendaraan baru, ID kendaraan bisa dipakai ulang jadi sisa data lama dibersihkan
+stock BuatDataVehServer(vehicleid) {
+  if(!ResetDataVehServer(vehicleid)) return 0;
+  VehServer[vehicleid][vsGenerasi]++;
+  return 1;
+}
+
+// kosongkan data kendaraan milik satu pemain (dipanggil dari ResetDataPemain)
 stock ResetDataKendaraanPemain(playerid) {
   static const dataInfo[DataVehInfo];
   static const dataSlot[DataVeh];
@@ -21,4 +29,3 @@ stock ResetDataKendaraanPemain(playerid) {
   }
   return 1;
 }
-

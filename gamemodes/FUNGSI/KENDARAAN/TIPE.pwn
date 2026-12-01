@@ -1,48 +1,50 @@
-// Tentukan tipe kendaraan (VEHTIPE_xxx). Urutan if menentukan prioritas.
+// Aturan per tipe kendaraan. Urutan baris sama dengan VEHTIPE_xxx.
+// vkBensin = speedo menampilkan bensin dan mesin butuh bensin
+// vkMesinManual = mesin dinyalakan/dimatikan pemain lewat /en atau tombol N
+enum VehTipeKebijakan {
+  bool:vkBensin,
+  bool:vkMesinManual
+};
+
+new const KebijakanTipe[][VehTipeKebijakan] = {
+  {false, false}, // VEHTIPE_LAIN
+  {true, true},   // VEHTIPE_PLAYER
+  {false, false}, // VEHTIPE_ADMIN
+  {true, true}    // VEHTIPE_JOB
+};
+
+// tipe kendaraan (VEHTIPE_xxx), urutan if menentukan prioritas
 stock GetTipeKendaraan(vehicleid) {
   if(!IsValidVehicle(vehicleid)) return VEHTIPE_LAIN;
   if(IsPlayerOwnedVehicle(vehicleid)) return VEHTIPE_PLAYER;
   if(IsAdminVehicle(vehicleid)) return VEHTIPE_ADMIN;
-  if(IsPizzaVehicle(vehicleid)) return VEHTIPE_JOB_PIZZA;
+  if(IsJobVehicle(vehicleid)) return VEHTIPE_JOB;
   return VEHTIPE_LAIN;
 }
 
-// Kebijakan: apakah kendaraan memakai sistem bahan bakar (jika tidak, speedo menampilkan "-").
 stock bool:IsVehicleFuelEnabled(vehicleid) {
-  new tipe = GetTipeKendaraan(vehicleid);
-  if(tipe == VEHTIPE_PLAYER) return true;
-  if(tipe == VEHTIPE_JOB_PIZZA) return true;
-  return false;
+  return KebijakanTipe[GetTipeKendaraan(vehicleid)][vkBensin];
 }
 
-// Kebijakan: apakah mesin kendaraan dinyalakan/dimatikan manual oleh pengemudi (/en atau tombol N).
 stock bool:IsMesinManualKendaraan(vehicleid) {
-  new tipe = GetTipeKendaraan(vehicleid);
-  if(tipe == VEHTIPE_PLAYER) return true;
-  if(tipe == VEHTIPE_JOB_PIZZA) return true;
-  return false;
+  return KebijakanTipe[GetTipeKendaraan(vehicleid)][vkMesinManual];
 }
 
-// Persentase kesehatan kendaraan (0-100) untuk speedo. Kendaraan pemain yang sudah mati selalu 0.
+// sisa bensin, 0 untuk kendaraan yang tidak memakai bensin
+stock GetFuelKendaraan(vehicleid) {
+  switch(GetTipeKendaraan(vehicleid)) {
+    case VEHTIPE_PLAYER: return PVeh[VehServer[vehicleid][vsPemilik]][VehServer[vehicleid][vsSlot]][vFuel];
+    case VEHTIPE_JOB: return JobVehDef[JobVehSpawn[VehServer[vehicleid][vsJob]][jsDef]][jvFuel];
+  }
+  return 0;
+}
+
+// persen kesehatan (0-100) untuk speedo, kendaraan pemain yang mati selalu 0
 stock GetHealthPersenKendaraan(vehicleid) {
   if(IsDeadPlayerVehicle(vehicleid)) return 0;
   new Float:health;
   if(!GetVehicleHealth(vehicleid, health)) return 0;
-  // Ditulis dengan tanda ! agar nilai yang bukan angka (NaN) juga dianggap 0.
   if(!(health > VEHICLE_CRITICAL_HEALTH)) return 0;
-  if(health > 1000.0) health = 1000.0;
-  return floatround((health - VEHICLE_CRITICAL_HEALTH) / (1000.0 - VEHICLE_CRITICAL_HEALTH) * 100.0, floatround_floor);
+  if(health > VEHICLE_MAX_HEALTH) health = VEHICLE_MAX_HEALTH;
+  return floatround((health - VEHICLE_CRITICAL_HEALTH) / (VEHICLE_MAX_HEALTH - VEHICLE_CRITICAL_HEALTH) * 100.0, floatround_floor);
 }
-
-// Hancurkan seluruh kendaraan admin milik pemain.
-stock DestroyAdminVehicles(playerid) {
-  for(new vehicleid = 1; vehicleid < MAX_VEHICLES_SERVER; vehicleid++) {
-    // Lewati kendaraan yang bukan milik admin ini.
-    if(VehServer[vehicleid][vsAdmin] != playerid) continue;
-    // Hancurkan kendaraan jika masih valid.
-    if(IsValidVehicle(vehicleid)) DestroyVehicle(vehicleid);
-    ResetDataVehServer(vehicleid);
-  }
-  return 1;
-}
-

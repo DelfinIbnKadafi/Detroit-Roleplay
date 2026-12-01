@@ -126,8 +126,6 @@ Fungsi: SimpanDataPemain(playerid)
     return 0;
   }
 
-  MuatBusinessPlayer(playerid);
-
   return 1;
 }
 

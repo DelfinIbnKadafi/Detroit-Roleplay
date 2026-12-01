@@ -19,7 +19,6 @@ stock SpawnPemainEx(playerid, bool:new_player = false)
     );
 
     MuatDataKendaraan(playerid);
-    MuatBusinessPlayer(playerid);
     
   }
   else 

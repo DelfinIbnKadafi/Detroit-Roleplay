@@ -1,7 +1,7 @@
 public OnPlayerUpdate(playerid) {
   new bool:exitDoor;
   if(IsPlayerInAnyVehicle(playerid) && GetPlayerState(playerid) == PLAYER_STATE_DRIVER) {
-    if(CekKondisiKendaraan(GetPlayerVehicleID(playerid))) return 0;
+    if(HandleUpdatePengemudi(playerid)) return 0;
   }
   if(!IsPlayerAccountReady(playerid) || PlayerDeath[playerid] || IsPlayerInAnyVehicle(playerid)) {
     if(TdPintuShown[playerid]) {
