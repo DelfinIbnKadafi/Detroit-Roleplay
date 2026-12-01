@@ -1,5 +1,6 @@
 #include "COMMAND/HANDLE.pwn"
 #include "COMMAND/UTILITY.pwn"
+#include "COMMAND/ADMIN/ASK-REPORT.pwn"
 #include "COMMAND/ROLEPLAY.pwn"
 #include "COMMAND/PLAYER.pwn"
 #include "COMMAND/KENDARAAN.pwn"

@@ -106,6 +106,8 @@ public OnPlayerConnect(playerid)
 
     norek_atm_masukkan[playerid] = -1;
 
+    CanReport[playerid] = false; CanAsk[playerid] = false;
+
     // reset data telpon
     PlayerCall[playerid][inCall] = false;
     PlayerCall[playerid][userTujuan] = -1;
