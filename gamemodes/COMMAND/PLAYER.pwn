@@ -137,12 +137,12 @@ CMD:death(playerid, params[]) {
 
 CMD:ask(playerid, params[]) {
   new text[1024];
-  if(sscanf(params, "%s", text)) return SendClientMessage(playerid, -1, "Gunakan: /ask <text>");
+  if(sscanf(params, "s[1024]", text)) return SendClientMessage(playerid, -1, "Gunakan: /ask <text>");
   return CreateAsk(playerid, text);
 }
 
 CMD:report(playerid, params[]) {
   new text[1024];
-  if(sscanf(params, "%s", text)) return SendClientMessage(playerid, -1, "Gunakan: /report <text>");
+  if(sscanf(params, "s[1024]", text)) return SendClientMessage(playerid, -1, "Gunakan: /report <text>");
   return CreateReport(playerid, text);
 }
