@@ -93,6 +93,7 @@ Fungsi:HidupMatiMesinVeh(playerid, vehicleid, bool:hidupormati, sessionid, gener
   if(hidupormati && IsVehicleFuelEnabled(vehicleid) && GetFuelKendaraan(vehicleid) <= 0) return 1;
 
   SetVehicleEngineAndLock(vehicleid, hidupormati, IsKendaraanTerkunci(vehicleid));
+  TimerKurangiFuelVeh[vehicleid] = SetTimerEx("KurangiFuelVeh", 180000, true, "i", vehicleid);
   return 1;
 }
 

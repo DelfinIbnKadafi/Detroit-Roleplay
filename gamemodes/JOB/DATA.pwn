@@ -1,19 +1,11 @@
-// Data pekerjaan. Urutan id harus sama dengan daftar nama di GetJobName.
+// Data pekerjaan.
 #define JOB_PENGANGGURAN 0
 #define JOB_PIZZA 1
-#define JOB_KURIR 2
-#define JOB_PENAMBANG 3
-#define JOB_PEMOTONG_KAYU 4
-#define JOB_MEKANIK 5
 
 stock GetJobName(idjob, dest[], size = sizeof(dest)) {
   new const jobname[][] = {
     "Pengangguran",
-    "Pengantar Pizza",
-    "Kurir Paket",
-    "Penambang",
-    "Pemotong Kayu",
-    "Mekanik"
+    "Pengantar Pizza"
   };
 
   if(idjob < 0 || idjob >= sizeof(jobname)) {
@@ -25,12 +17,12 @@ stock GetJobName(idjob, dest[], size = sizeof(dest)) {
   return 1;
 }
 
-// Kendaraan job.
-// Cara menambah kendaraan job baru:
-// 1. tambah baris di JobVehDef (job, model, warna 1, warna 2, bensin) dan beri nama JOBVEH_xxx
-// 2. tambah satu baris di JobVehSpawn untuk tiap titik spawn (index JobVehDef, x, y, z, sudut)
-// Selebihnya otomatis: spawn, respawn lewat /respawnjobveh, mesin manual, bensin, dan hanya pekerja job itu yang bisa naik.
-
+/* Kendaraan job.
+  Cara menambah kendaraan job baru:
+  1. tambah baris di JobVehDef (job, model, warna 1, warna 2, bensin) dan beri nama JOBVEH_xxx
+  2. tambah satu baris di JobVehSpawn untuk tiap titik spawn (index JobVehDef, x, y, z, sudut)
+  Selebihnya otomatis: spawn, respawn lewat /respawnjobveh, mesin manual, bensin, dan hanya pekerja job itu yang bisa naik.
+*/
 enum JobVehData {
   jvJob,
   jvModel,
