@@ -27,6 +27,22 @@ Fungsi: KurangiFuelVeh(vehicleid) {
     }
   }
 
+  // veh job
+  for(new i = 0; i < sizeof(JobVehSpawn); i++) {
+    if(vehicleid == JobVehId[i]) {
+      if(JobVehDef[JobVehSpawn[VehServer[vehicleid][vsJob]][jsDef]][jvFuel] > 0) {
+        JobVehDef[JobVehSpawn[VehServer[vehicleid][vsJob]][jsDef]][jvFuel] -= 1;
+      }
+
+      if(JobVehDef[JobVehSpawn[VehServer[vehicleid][vsJob]][jsDef]][jvFuel] <= 0) {
+        KillTimer(TimerKurangiFuelVeh[vehicleid]);
+        TimerKurangiFuelVeh[vehicleid] = 0;
+        SetVehicleEngineAndLock(vehicleid, false, IsKendaraanTerkunci(vehicleid));
+      }
+      return 1;
+    }
+  }
+
   // kalau bukan veh player atau veh apapun diatas, kill timer untuk membebaskan overload
   KillTimer(TimerKurangiFuelVeh[vehicleid]);
   TimerKurangiFuelVeh[vehicleid] = 0;

@@ -23,6 +23,7 @@ stock GetJobName(idjob, dest[], size = sizeof(dest)) {
   2. tambah satu baris di JobVehSpawn untuk tiap titik spawn (index JobVehDef, x, y, z, sudut)
   Selebihnya otomatis: spawn, respawn lewat /respawnjobveh, mesin manual, bensin, dan hanya pekerja job itu yang bisa naik.
 */
+
 enum JobVehData {
   jvJob,
   jvModel,
