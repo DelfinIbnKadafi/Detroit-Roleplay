@@ -9,6 +9,8 @@ stock SetVehicleEngineAndLock(vehicleid, bool:engine, bool:locked) {
   GetVehicleParamsEx(vehicleid, currentEngine, lights, alarm, doors, bonnet, boot, objective);
   if(currentEngine != _:engine || doors != _:locked) SetVehicleParamsEx(vehicleid, engine, lights, alarm, locked, bonnet, boot, objective);
   VehServer[vehicleid][vsMesin] = engine;
+
+  if(!engine) StopFuelTimerVeh(vehicleid);
   return 1;
 }
 
@@ -93,7 +95,10 @@ Fungsi:HidupMatiMesinVeh(playerid, vehicleid, bool:hidupormati, sessionid, gener
   if(hidupormati && IsVehicleFuelEnabled(vehicleid) && GetFuelKendaraan(vehicleid) <= 0) return 1;
 
   SetVehicleEngineAndLock(vehicleid, hidupormati, IsKendaraanTerkunci(vehicleid));
-  TimerKurangiFuelVeh[vehicleid] = SetTimerEx("KurangiFuelVeh", 180000, true, "i", vehicleid);
+  if(hidupormati) {
+    StopFuelTimerVeh(vehicleid);
+    TimerKurangiFuelVeh[vehicleid] = SetTimerEx("KurangiFuelVeh", 180000, true, "i", vehicleid);
+  }
   return 1;
 }
 

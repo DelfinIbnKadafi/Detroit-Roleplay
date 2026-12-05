@@ -2,6 +2,7 @@
 // karena nilainya harus terus naik supaya timer lama bisa dikenali.
 stock ResetDataVehServer(vehicleid) {
   if(!IsVehicleIdInRange(vehicleid)) return 0;
+  StopFuelTimerVeh(vehicleid);
   VehServer[vehicleid][vsPemilik] = VEH_KOSONG;
   VehServer[vehicleid][vsSlot] = VEH_KOSONG;
   VehServer[vehicleid][vsMesin] = false;

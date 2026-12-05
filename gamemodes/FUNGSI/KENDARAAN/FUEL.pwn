@@ -1,11 +1,19 @@
 // fuel kendaraan
 new TimerKurangiFuelVeh[MAX_VEHICLES_SERVER];
 
+stock StopFuelTimerVeh(vehicleid) {
+  if(vehicleid < 0 || vehicleid >= MAX_VEHICLES_SERVER) return 0;
+  if(TimerKurangiFuelVeh[vehicleid] != 0) {
+    KillTimer(TimerKurangiFuelVeh[vehicleid]);
+    TimerKurangiFuelVeh[vehicleid] = 0;
+  }
+  return 1;
+}
+
 Fungsi: KurangiFuelVeh(vehicleid) {
   if(vehicleid < 0 || vehicleid >= MAX_VEHICLES_SERVER) return 0;
   if(!IsValidVehicle(vehicleid) || !VehServer[vehicleid][vsMesin]) {
-    KillTimer(TimerKurangiFuelVeh[vehicleid]);
-    TimerKurangiFuelVeh[vehicleid] = 0;
+    StopFuelTimerVeh(vehicleid);
     return 1;
   }
 
@@ -18,8 +26,7 @@ Fungsi: KurangiFuelVeh(vehicleid) {
         }
 
         if(PVeh[i][j][vFuel] <= 0) {
-          KillTimer(TimerKurangiFuelVeh[vehicleid]);
-          TimerKurangiFuelVeh[vehicleid] = 0;
+          StopFuelTimerVeh(vehicleid);
           SetVehicleEngineAndLock(vehicleid, false, IsKendaraanTerkunci(vehicleid));
         }
         return 1;
@@ -35,8 +42,7 @@ Fungsi: KurangiFuelVeh(vehicleid) {
       }
 
       if(JobVehDef[JobVehSpawn[VehServer[vehicleid][vsJob]][jsDef]][jvFuel] <= 0) {
-        KillTimer(TimerKurangiFuelVeh[vehicleid]);
-        TimerKurangiFuelVeh[vehicleid] = 0;
+        StopFuelTimerVeh(vehicleid);
         SetVehicleEngineAndLock(vehicleid, false, IsKendaraanTerkunci(vehicleid));
       }
       return 1;
@@ -44,7 +50,6 @@ Fungsi: KurangiFuelVeh(vehicleid) {
   }
 
   // kalau bukan veh player atau veh apapun diatas, kill timer untuk membebaskan overload
-  KillTimer(TimerKurangiFuelVeh[vehicleid]);
-  TimerKurangiFuelVeh[vehicleid] = 0;
+  StopFuelTimerVeh(vehicleid);
   return 1;
 }
