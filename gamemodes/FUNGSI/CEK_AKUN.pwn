@@ -1,3 +1,15 @@
+Fungsi: StartCekAkun(playerid) {
+  new query[256];
+  mysql_format(
+    g_SQL, 
+    query, sizeof(query),
+    "SELECT * FROM Pemain WHERE nama='%e'",
+    Pemain[playerid][pNama]
+  );
+  mysql_pquery(g_SQL, query, "CekAkunPemain", "iis", playerid, PlayerSession[playerid], Pemain[playerid][pNama]);
+  return 1;
+}
+
 Fungsi: CekVerifikasiAkun(playerid, sessionid, const expectedName[])
 {
   if(!IsCurrentPlayerSession(playerid, sessionid, expectedName) || PlayerKicking[playerid] || PlayerLoginStep[playerid] != LOGIN_LOADING) return 1;

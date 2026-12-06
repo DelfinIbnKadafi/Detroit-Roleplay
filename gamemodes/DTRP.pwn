@@ -85,6 +85,8 @@ public OnGameModeExit()
 public OnPlayerConnect(playerid) 
 {
 
+    PlayAudioStreamForPlayer(playerid, "http://raw.githubusercontent.com/DelfinIbnKadafi/Detroit-Roleplay/main/assets/music_login-register.mp3");
+
     // mapping
     RemoveBuildCityHall(playerid);
     RemoveBuildHospital(playerid);
@@ -121,14 +123,7 @@ public OnPlayerConnect(playerid)
     SendMessageServer(playerid, "Akun kamu sedang kami proses");
     
     // cek akun player
-    new query[256];
-    mysql_format(
-      g_SQL, 
-      query, sizeof(query),
-      "SELECT * FROM Pemain WHERE nama='%e'",
-      Pemain[playerid][pNama]
-    );
-    mysql_pquery(g_SQL, query, "CekAkunPemain", "iis", playerid, PlayerSession[playerid], Pemain[playerid][pNama]);
+    SetTimerEx("StartCekAkun", 4000, false, "i", playerid); // kasdih jeda 4 detik sebagai visualisasi dan untuk load lagu
     return 1;
 }
 
@@ -144,6 +139,8 @@ public OnPlayerDisconnect(playerid, reason)
   BatalkanStatusDown(playerid);
   idatmplayeruse[playerid] = -1;
   norek_atm_masukkan[playerid] = -1;
+
+  StopAudioStreamForPlayer(playerid);
 
   if(PlayerCall[playerid][inCall]) ClosePlayerCall(playerid);
 

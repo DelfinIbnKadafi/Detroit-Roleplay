@@ -76,6 +76,8 @@ stock SpawnPemainEx(playerid, bool:new_player = false)
   KillTimer(TimerAutoSave[playerid]);
   TimerAutoSave[playerid] = SetTimerEx("AutoSavePlayer", 300000, true, "ii", playerid, PlayerSession[playerid]);
 
+  StopAudioStreamForPlayer(playerid);
+
   return 1;
 }
 
