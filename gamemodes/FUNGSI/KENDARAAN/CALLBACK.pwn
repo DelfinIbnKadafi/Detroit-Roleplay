@@ -1,23 +1,22 @@
 public OnPlayerEnterVehicle(playerid, vehicleid, ispassenger) {
   #pragma unused ispassenger
   // kendaraan job hanya untuk pekerjanya
-  if(!BolehPakaiKendaraanJob(playerid, vehicleid)) {
+  if(!BolehPakaiKendaraanJob(playerid, vehicleid) && !ispassenger) {
     TolakPakaiKendaraanJob(playerid, vehicleid);
     return 0;
   }
 
   CekKondisiKendaraan(vehicleid);
-  if(IsPlayerOwnedVehicle(vehicleid)) {
+  if(IsPlayerOwnedVehicle(vehicleid) && !ispassenger) {
     if(IsDeadPlayerVehicle(vehicleid)) {
       TerapkanKendaraanMati(vehicleid);
-      SendMessageError(playerid, "Kendaraan ini sudah mati dan tidak bisa dihidupkan kembali!");
       return 1;
     }
     if(IsKendaraanTerkunci(vehicleid)) SendMessageError(playerid, "Kendaraan ini terkunci!");
   }
 
   // petunjuk mesin hanya untuk kendaraan dengan mesin manual
-  if(IsMesinManualKendaraan(vehicleid)) SendMessageInfo(playerid, "Gunakan /en atau tombol N untuk menghidupkan mesin kendaraan.");
+  if(IsMesinManualKendaraan(vehicleid) && !ispassenger) SendMessageInfo(playerid, "Gunakan /en atau tombol N untuk menghidupkan mesin kendaraan.");
   return 1;
 }
 
